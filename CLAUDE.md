@@ -1,9 +1,11 @@
 # Jobber
 
 Personal daily job-discovery, resume-tailoring and assisted-apply tool (Windows, plain Python + SQLite).
-Read PLAN.md and TAILORING.md for the full spec, and STATUS.md for where things stand right now.
+Read STATUS.md first. PLAN.md and TAILORING.md are the full spec: read only the sections the current task needs.
 
-**Current phase: 1 (discovery) is built and tested. Next: Phase 1b / 2a (see STATUS.md). Do not start a phase until the user says so.**
+**Do not start a phase until the user says so.**
+
+At each checkpoint (phase step done, before a commit), update STATUS.md in the same commit. Keep it under 30 lines: replace, don't append.
 
 ## Hard rules
 - Never click a final Submit button automatically. Scripts pre-fill; the user submits.
