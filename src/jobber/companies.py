@@ -22,9 +22,10 @@ def seed_with_sections() -> list[tuple[str, str]]:
         m = re.match(r"\s+#\s+(?!\s*\[)(.+)", ln)
         if m and "{name:" not in ln:
             section = m.group(1).strip()
-        m = re.search(r"\{name:\s*([^,}]+?)\s*,", ln)
+        # "- {name: X, ...}", "- {name: X}" or just "- X"
+        m = re.search(r"\{name:\s*([^,}]+?)\s*[,}]|^\s*-\s+([^{#\s][^#]*)", ln)
         if m:
-            out.append((m.group(1).strip(), section))
+            out.append(((m.group(1) or m.group(2)).strip().strip("\"'"), section))
     return out
 
 

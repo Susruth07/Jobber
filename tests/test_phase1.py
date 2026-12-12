@@ -86,9 +86,13 @@ def test_sponsorship_phrases(tmp_root):
     bad = lambda t: any(re.search(p, t) for p in pats)
     for t in ["may not be able to support future H-1B sponsorship at this time", "not eligible for visa sponsorship",
               "sponsorship is not available", "We do not offer visa sponsorship", "We can't sponsor",
-              "must be a U.S. citizen", "U.S. Persons as defined by ITAR"]:
+              "must be a U.S. citizen", "U.S. Persons as defined by ITAR",
+              "We do not provide visa sponsorship", "unable to offer visa sponsorship",
+              "We cannot provide immigration sponsorship", "This role does not offer work visa sponsorship",
+              "Secret clearance is required", "Active clearance required"]:
         assert bad(t), t
-    for t in ["We offer visa sponsorship", "We will sponsor H-1B for qualified candidates", "Sponsorship available"]:
+    for t in ["We offer visa sponsorship", "We will sponsor H-1B for qualified candidates", "Sponsorship available",
+              "We do offer visa sponsorship", "Background check clearance is required"]:
         assert not bad(t), t
 
 

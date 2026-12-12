@@ -111,20 +111,6 @@ def job_html(g: dict, rank: int, now: datetime) -> str:
         f"<div><a class='btn' href='{e(g['apply_url'])}' target='_blank'>Apply</a>{alt}</div></div>")
 
 
-def _funnel_from_counts(counts: dict) -> list[dict]:
-    from jobber.filter import funnel_steps
-    from jobber.search import rules
-    out, prev = [], None
-    for key, label, why in funnel_steps(rules()):
-        if key not in counts:
-            continue
-        n = counts[key]
-        out.append({"key": key, "label": label, "why": why, "remaining": n,
-                    "dropped": (prev - n) if prev is not None else 0, "examples": []})
-        prev = n
-    return out
-
-
 def run(con=None, date: str | None = None) -> str:
     con = con or db.connect()
     date = date or datetime.now().astimezone().date().isoformat()
@@ -138,7 +124,7 @@ def run(con=None, date: str | None = None) -> str:
     now = datetime.now(timezone.utc)
     groups = group_jobs(data["jobs"])
     groups.sort(key=lambda g: (not g["priority"], g["rank"]))
-    funnel = data.get("funnel") or _funnel_from_counts(data["counts"])
+    funnel = data.get("funnel") or []
     n_checked = data["counts"].get("open_unprocessed", 0)
     n_companies = sum(c.get("boards", 0) for c in collect.values())
     n_prio = sum(1 for g in groups if g["priority"])

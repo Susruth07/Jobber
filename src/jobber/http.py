@@ -63,7 +63,8 @@ class PoliteClient:
                 time.sleep(2 * (attempt + 1))
                 continue
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(int(r.headers.get("Retry-After", "0") or 0) or 3 * (attempt + 1))
+                wait = r.headers.get("Retry-After", "")        # seconds, or sometimes a date
+                time.sleep((int(wait) if wait.isdigit() else 0) or 3 * (attempt + 1))
                 continue
             if r.status_code != 200:
                 return r.status_code, None

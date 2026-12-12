@@ -48,7 +48,7 @@ Everything about you is in the `user\` folder. Git ignores it, so it is never pu
 | `uv run jobber watchlist add "Company"` | prioritize a company |
 | `uv run jobber --user <folder> <command>` | use another person's folder |
 
-`examples\` holds a made-up person. To try it on jobs you have collected: `uv run jobber --user examples filter`.
+`examples\` holds a made-up person. To try it: `uv run jobber --user examples daily`. Each folder has its own job database, so this collects the jobs first.
 
 ## Limits
 - Only US locations are supported.

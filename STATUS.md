@@ -12,7 +12,7 @@
 - Filter funnel (user/search.yaml): fresh (48h) > title > full-time > location > no-dealbreaker phrases > company cap > top N. Latest run: 25,602 > 595 > 55 > 55 > 38 > 22 > 22 > 22.
 - Report: output/<date>/index.html with plain-English funnel bars, source cards, roles grouped across cities, watchlist stars. output/companies.html lists every seed company found / not found.
 - Watchlist: user/watchlist.yaml (empty until the user supplies companies): always collected, exempt from the per-company cap and the top-N cut, highlighted.
-- 16 tests pass (uv run pytest -q).
+- 21 tests pass (uv run pytest -q).
 
 ## Decisions made
 - One person per user folder. Software roles first; keyword and verb lists are per role pack so others can be added.

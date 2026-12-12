@@ -57,7 +57,7 @@ def upsert(con: sqlite3.Connection, job: Job, now: str) -> str:
     if con.execute("SELECT 1 FROM jobs WHERE url=?", (job.url,)).fetchone():
         return "dup_url"
     cutoff = (datetime.fromisoformat(now) - timedelta(days=60)).isoformat(timespec="seconds")
-    if con.execute("SELECT 1 FROM jobs WHERE dedup_key=? AND last_seen_at>=?", (job.dedup_key, cutoff)).fetchone():
+    if con.execute("SELECT 1 FROM jobs WHERE dedup_key=? AND closed_at IS NULL AND last_seen_at>=?", (job.dedup_key, cutoff)).fetchone():
         return "dup_key"
     con.execute(
         "INSERT INTO jobs (source, board, ext_id, company, title, location, url, apply_url, posted_at, "

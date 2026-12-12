@@ -5,7 +5,7 @@ import os
 import shutil
 from pathlib import Path
 
-from jobber import search, watchlist
+from jobber import discover, search, watchlist
 from jobber.config import DEFAULTS, load_yaml, read_yaml, save_yaml, user_dir
 
 
@@ -72,6 +72,8 @@ def init(ask=input) -> int:
     if not (folder / "watchlist.yaml").exists():
         names = _ask_list(ask, "Companies you most want to work for, if any", [])
         save_yaml("watchlist.yaml", {"companies": [{"name": n} for n in names]})
+        if names:
+            discover.discover([(n, []) for n in names], extended=True)   # so they get collected
 
     print("Done. Run `jobber doctor` to check, then `jobber daily`.")
     return 0
@@ -88,7 +90,7 @@ def doctor() -> int:
     else:
         answers = profile.get("answers") or {}
         empty = [k for k in ("name", "email") if not profile.get(k)]
-        empty += [k for k in ("require_sponsorship", "us_citizen") if not str(answers.get(k) or "").strip()]
+        empty += [k for k in ("require_sponsorship", "us_citizen") if answers.get(k) in (None, "")]      # an unquoted No is False
         if empty:
             notes.append("profile.yaml has no value for: " + ", ".join(empty))
     if not (folder / "search.yaml").exists():

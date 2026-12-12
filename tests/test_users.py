@@ -1,9 +1,11 @@
 """The same code must give a different person different results, purely from their files."""
 import re
 import shutil
+from types import SimpleNamespace
 
 from conftest import REPO
-from jobber import filter as flt, onboarding, search
+from jobber import companies, db, discover, filter as flt, http, onboarding, search
+from jobber.models import Job
 from jobber.config import config, read_yaml
 
 
@@ -45,13 +47,55 @@ def test_init_writes_a_working_folder(tmp_path, monkeypatch):
 
 
 def test_request_rate_cannot_be_lowered(tmp_path, monkeypatch):
-    from jobber.http import PoliteClient
     (tmp_path / "settings.yaml").write_text("fetch: {min_seconds_per_host: 0}\n", encoding="utf-8")
     monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
-    assert PoliteClient().min_interval == 1.0 and config()["llm"]["backend"] == "claude_cli"
+    assert http.PoliteClient().min_interval == 1.0 and config()["llm"]["backend"] == "claude_cli"
 
 
 def test_shipped_company_list_is_complete(tmp_path, monkeypatch):
-    from jobber import companies, discover
     monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
     assert len(discover.load_seed()) > 200 and len(companies.seed_with_sections()) == len(discover.load_seed())
+
+
+def test_reposted_job_is_not_treated_as_duplicate(tmp_path):
+    con = db.connect(tmp_path / "jobs.db")
+    job = lambda i: Job("lever", "x", "Acme", i, "Software Engineer", "Austin, TX", "u" + i, "u" + i)
+    now = db.utcnow()
+    assert db.upsert(con, job("1"), now) == "new" and db.upsert(con, job("2"), now) == "dup_key"
+    db.mark_closed(con, "lever", "x", set(), now)
+    assert db.upsert(con, job("2"), now) == "new"
+
+
+def test_retry_after_given_as_a_date(tmp_path, monkeypatch):
+    monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
+    waits = []
+    monkeypatch.setattr(http.time, "sleep", waits.append)
+    client = http.PoliteClient()
+    client.client.get = lambda url: SimpleNamespace(status_code=429, headers={"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"})
+    assert client._fetch("https://example.test") == (0, None) and waits == [3, 6, 9]
+
+
+def test_companies_page_reads_every_entry_style(tmp_path, monkeypatch):
+    monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
+    (tmp_path / "seed_companies.yaml").write_text(
+        "companies:\n  # Tools\n  - {name: Acme, slugs: [acme]}\n  - {name: Beta}\n  - Gamma Labs  # note\n", encoding="utf-8")
+    assert companies.seed_with_sections() == [("Acme", "Tools"), ("Beta", "Tools"), ("Gamma Labs", "Tools")]
+
+
+def test_init_looks_up_watchlist_and_doctor_accepts_unquoted_no(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
+    looked_up = []
+    monkeypatch.setattr(discover, "discover", lambda names, **kw: looked_up.extend(n for n, _ in names))
+
+    def ask(q):
+        if q.startswith("Companies you most want"):
+            return "Acme, Beta"
+        return "n" if "(y/n): " in q else ""
+
+    onboarding.init(ask=ask)
+    assert looked_up == ["Acme", "Beta"]
+    (tmp_path / "profile.yaml").write_text(
+        "name: A\nemail: a@example.com\nanswers: {require_sponsorship: No, us_citizen: No}\n", encoding="utf-8")
+    capsys.readouterr()
+    onboarding.doctor()
+    assert "has no value" not in capsys.readouterr().out
