@@ -1,0 +1,10 @@
+# How to recognise a location in this country, and which places are elsewhere.
+name: the US
+include:
+  - '(?i)united states'
+  - '\bUSA?\b'
+  - ',\s*(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b'
+  - '(?i)\b(san francisco|new york|seattle|austin|boston|chicago|los angeles|denver|atlanta|dallas|houston|bay area|nyc|sf)\b'
+elsewhere:   # a location segment matching these is dropped even if it says "remote"
+  - '(?i)\b(canada|toronto|vancouver|montreal|ontario|mexico|brazil|latam|emea|europe|uk|united kingdom|england|london|ireland|dublin|germany|berlin|munich|france|paris|netherlands|amsterdam|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|romania|ukraine|sweden|stockholm|switzerland|zurich|israel|tel aviv|india|bangalore|bengaluru|hyderabad|pune|chennai|singapore|japan|tokyo|korea|seoul|china|taiwan|australia|sydney|melbourne|new zealand|apac|philippines|argentina|colombia|costa rica|chile|south africa|uae|dubai)\b'
+  - ',\s*ON\b'

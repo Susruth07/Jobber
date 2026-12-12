@@ -1,0 +1,16 @@
+# Wording that rules a posting out. Which groups apply depends on the person's answers.
+needs_sponsorship:       # profile.yaml: require_sponsorship
+  - '(?i)(unable|not able|cannot|can ?not|will not|won.t|do not|does not)\s+(to\s+)?(provide\s+|offer\s+)?sponsor'
+  - '(?i)no\s+(visa\s+)?sponsorship'
+  - '(?i)without\s+(the\s+need\s+for\s+)?(visa\s+)?sponsorship'
+  - '(?i)not\s+(be\s+)?(able|eligible)\s+(to\s+)?(for\s+)?(offer\s+|provide\s+|support\s+)?(future\s+)?(visa\s+|H-?1B\s+)?sponsor'
+  - '(?i)sponsorship\s+(is\s+)?not\s+(available|offered|provided)'
+  - '(?i)(not\s+sponsoring|can.?t\s+sponsor|do\s+not\s+offer\s+(visa\s+)?sponsorship)'
+  - '(?i)support\s+future\s+H-?1B\s+sponsorship\s+at\s+this\s+time'
+  - '(?i)U\.?S\.?\s+persons?\b.{0,80}ITAR'
+not_us_citizen:          # profile.yaml: us_citizen
+  - '(?i)must\s+be\s+a\s+U\.?S\.?\s+citizen'
+  - '(?i)U\.?S\.?\s+citizenship\s+(is\s+)?required'
+clearance:               # search.yaml: drop_clearance_jobs
+  - '(?i)security clearance'
+  - '(?i)\b(secret|top secret|TS/SCI)\s+clearance|clearance\s+(is\s+)?required'

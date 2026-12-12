@@ -1,0 +1,164 @@
+# One tech term per line. Used for keyword pre-scoring (Phase 1) and keyword detection (Phase 2).
+# Terms of 3 characters or fewer match case-sensitively.
+Python
+Java
+Go
+Golang
+Kotlin
+Scala
+Rust
+C++
+C#
+.NET
+TypeScript
+JavaScript
+Node.js
+Ruby
+Ruby on Rails
+PHP
+Elixir
+Swift
+SQL
+Bash
+React
+Next.js
+Vue
+Angular
+Redux
+GraphQL
+REST
+gRPC
+Protobuf
+Spring
+Spring Boot
+Django
+Flask
+FastAPI
+Express
+Rails
+Microservices
+Distributed systems
+Event-driven
+Kafka
+RabbitMQ
+SQS
+SNS
+Kinesis
+Pub/Sub
+PostgreSQL
+Postgres
+MySQL
+MongoDB
+DynamoDB
+Cassandra
+Redis
+Elasticsearch
+OpenSearch
+Snowflake
+BigQuery
+Redshift
+ClickHouse
+Spark
+Flink
+Airflow
+dbt
+Hadoop
+Databricks
+AWS
+EC2
+S3
+Lambda
+ECS
+EKS
+GCP
+Google Cloud
+Azure
+Kubernetes
+K8s
+Docker
+Helm
+Terraform
+CloudFormation
+Pulumi
+Ansible
+Linux
+CI/CD
+GitHub Actions
+Jenkins
+CircleCI
+ArgoCD
+Git
+Datadog
+Prometheus
+Grafana
+OpenTelemetry
+Splunk
+New Relic
+Sentry
+PagerDuty
+observability
+SRE
+on-call
+caching
+CDN
+load balancing
+service mesh
+Istio
+Envoy
+nginx
+OAuth
+SAML
+JWT
+encryption
+security
+TDD
+unit testing
+integration testing
+pytest
+JUnit
+Jest
+Cypress
+Playwright
+Selenium
+Agile
+Scrum
+system design
+API design
+data pipelines
+ETL
+machine learning
+LLM
+RAG
+PyTorch
+TensorFlow
+payments
+fintech
+high availability
+scalability
+performance
+concurrency
+multithreading
+WebSockets
+mobile
+iOS
+Android
+React Native
+HTML
+CSS
+Tailwind
+webpack
+monorepo
+Bazel
+gRPC-Web
+Temporal
+Celery
+Sidekiq
+Hibernate
+JPA
+Maven
+Gradle
+serverless
+API Gateway
+CloudWatch
+IAM
+VPC

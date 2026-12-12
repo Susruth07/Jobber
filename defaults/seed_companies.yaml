@@ -1,0 +1,213 @@
+# Seed list for `jobber discover`. Edit freely: add or remove names.
+# slugs: optional hints tried first. Discovery verifies each against the live ATS APIs.
+# Starter list of US companies with public job boards on Greenhouse, Lever or Ashby.
+companies:
+  # Fintech / payments
+  - {name: Stripe, slugs: [stripe]}
+  - {name: Plaid, slugs: [plaid]}
+  - {name: Robinhood, slugs: [robinhood]}
+  - {name: Coinbase, slugs: [coinbase]}
+  - {name: Affirm, slugs: [affirm]}
+  - {name: Brex, slugs: [brex]}
+  - {name: Ramp, slugs: [ramp]}
+  - {name: Chime, slugs: [chime]}
+  - {name: SoFi, slugs: [sofi]}
+  - {name: Mercury, slugs: [mercury]}
+  - {name: Marqeta, slugs: [marqeta]}
+  - {name: Carta, slugs: [carta]}
+  - {name: Gusto, slugs: [gusto]}
+  - {name: Toast, slugs: [toast]}
+  - {name: Block, slugs: [block, squareup]}
+  - {name: Upstart, slugs: [upstart]}
+  - {name: Betterment, slugs: [betterment]}
+  - {name: Wealthfront, slugs: [wealthfront]}
+  - {name: Nerdwallet, slugs: [nerdwallet]}
+  - {name: Klarna, slugs: [klarna]}
+  - {name: Checkout.com, slugs: [checkoutcom]}
+  - {name: Kraken, slugs: [kraken]}
+  - {name: Gemini, slugs: [gemini]}
+  - {name: Circle, slugs: [circle]}
+  - {name: Bilt Rewards, slugs: [biltrewards]}
+  - {name: Modern Treasury, slugs: [moderntreasury]}
+  - {name: Navan, slugs: [navan, tripactions]}
+  - {name: Rippling, slugs: [rippling]}
+  - {name: Deel, slugs: [deel]}
+  - {name: Bill.com, slugs: [billcom]}
+  # Infrastructure / developer tools / data
+  - {name: Databricks, slugs: [databricks]}
+  - {name: Snowflake, slugs: [snowflake]}
+  - {name: Cloudflare, slugs: [cloudflare]}            #
+  - {name: Datadog, slugs: [datadog]}
+  - {name: MongoDB, slugs: [mongodb]}
+  - {name: Elastic, slugs: [elastic]}
+  - {name: Confluent, slugs: [confluent]}
+  - {name: HashiCorp, slugs: [hashicorp]}
+  - {name: GitLab, slugs: [gitlab]}
+  - {name: Vercel, slugs: [vercel]}
+  - {name: Netlify, slugs: [netlify]}
+  - {name: Twilio, slugs: [twilio]}
+  - {name: Okta, slugs: [okta]}
+  - {name: PagerDuty, slugs: [pagerduty]}
+  - {name: New Relic, slugs: [newrelic]}
+  - {name: Grafana Labs, slugs: [grafanalabs]}
+  - {name: Cockroach Labs, slugs: [cockroachlabs]}
+  - {name: Temporal, slugs: [temporal, temporaltechnologies]}
+  - {name: Postman, slugs: [postman]}
+  - {name: Fivetran, slugs: [fivetran]}
+  - {name: dbt Labs, slugs: [dbtlabsinc, dbtlabs]}
+  - {name: Airbyte, slugs: [airbyte]}
+  - {name: Starburst, slugs: [starburst]}
+  - {name: ClickHouse, slugs: [clickhouse]}
+  - {name: Supabase, slugs: [supabase]}
+  - {name: PlanetScale, slugs: [planetscale]}
+  - {name: Neon, slugs: [neon, neondatabase]}
+  - {name: Render, slugs: [render]}
+  - {name: Fly.io, slugs: [flyio]}
+  - {name: Docker, slugs: [docker]}
+  - {name: JFrog, slugs: [jfrog]}
+  - {name: CircleCI, slugs: [circleci]}
+  - {name: LaunchDarkly, slugs: [launchdarkly]}
+  - {name: Sentry, slugs: [sentry]}
+  - {name: Honeycomb, slugs: [honeycomb]}
+  - {name: Chronosphere, slugs: [chronosphere]}
+  - {name: Sourcegraph, slugs: [sourcegraph91, sourcegraph]}
+  - {name: Retool, slugs: [retool]}
+  - {name: Replit, slugs: [replit]}
+  - {name: Linear, slugs: [linear]}
+  - {name: PostHog, slugs: [posthog]}
+  - {name: Clerk, slugs: [clerk]}
+  - {name: Pinecone, slugs: [pinecone]}
+  - {name: Weights & Biases, slugs: [wandb]}
+  - {name: Samsara, slugs: [samsara]}
+  - {name: Verkada, slugs: [verkada]}
+  - {name: Zscaler, slugs: [zscaler]}
+  - {name: Wiz, slugs: [wiz, wizinc]}
+  - {name: Snyk, slugs: [snyk]}
+  - {name: 1Password, slugs: [1password]}
+  - {name: Vanta, slugs: [vanta]}
+  - {name: Drata, slugs: [drata]}
+  - {name: Abnormal Security, slugs: [abnormalsecurity]}
+  - {name: Tailscale, slugs: [tailscale]}
+  - {name: Arctic Wolf, slugs: [arcticwolf]}
+  # AI
+  - {name: OpenAI, slugs: [openai]}
+  - {name: Anthropic, slugs: [anthropic]}
+  - {name: Scale AI, slugs: [scaleai]}
+  - {name: Cohere, slugs: [cohere]}
+  - {name: Perplexity, slugs: [perplexity, perplexityai]}
+  - {name: Anysphere (Cursor), slugs: [anysphere, cursor]}
+  - {name: Harvey, slugs: [harvey]}
+  - {name: Glean, slugs: [gleanwork, glean]}
+  - {name: Sierra, slugs: [sierra]}
+  - {name: Hebbia, slugs: [hebbia]}
+  - {name: Runway, slugs: [runwayml, runway]}
+  - {name: ElevenLabs, slugs: [elevenlabs]}
+  - {name: Character.AI, slugs: [character]}
+  - {name: Mistral AI, slugs: [mistral]}
+  - {name: Together AI, slugs: [togetherai]}
+  - {name: Modal, slugs: [modal]}
+  - {name: Baseten, slugs: [baseten]}
+  - {name: Hugging Face, slugs: [huggingface]}
+  - {name: Writer, slugs: [writer]}
+  - {name: Jasper, slugs: [jasper]}                     #
+  # Consumer / marketplaces
+  - {name: Airbnb, slugs: [airbnb]}
+  - {name: Lyft, slugs: [lyft]}
+  - {name: DoorDash, slugs: [doordashusa, doordash]}
+  - {name: Instacart, slugs: [instacart]}
+  - {name: Pinterest, slugs: [pinterest]}
+  - {name: Reddit, slugs: [reddit]}
+  - {name: Discord, slugs: [discord]}
+  - {name: Dropbox, slugs: [dropbox]}
+  - {name: Figma, slugs: [figma]}
+  - {name: Notion, slugs: [notion]}
+  - {name: Airtable, slugs: [airtable]}
+  - {name: Asana, slugs: [asana]}
+  - {name: Squarespace, slugs: [squarespace]}
+  - {name: Grammarly, slugs: [grammarly]}
+  - {name: Duolingo, slugs: [duolingo]}
+  - {name: Roblox, slugs: [roblox]}
+  - {name: Spotify, slugs: [spotify]}
+  - {name: Netflix, slugs: [netflix]}
+  - {name: Etsy, slugs: [etsy]}
+  - {name: Peloton, slugs: [peloton]}
+  - {name: Thumbtack, slugs: [thumbtack]}
+  - {name: Nextdoor, slugs: [nextdoor]}
+  - {name: Faire, slugs: [faire]}
+  - {name: Flexport, slugs: [flexport]}
+  - {name: Gopuff, slugs: [gopuff]}
+  - {name: Whatnot, slugs: [whatnot]}
+  - {name: Strava, slugs: [strava]}
+  - {name: Calm, slugs: [calm]}
+  - {name: Hinge, slugs: [hinge]}
+  - {name: Bumble, slugs: [bumble]}                     #
+  - {name: Twitch, slugs: [twitch]}
+  - {name: Quizlet, slugs: [quizlet]}
+  - {name: Eventbrite, slugs: [eventbrite]}
+  - {name: Poshmark, slugs: [poshmark]}
+  - {name: StubHub, slugs: [stubhub]}
+  - {name: SeatGeek, slugs: [seatgeek]}
+  - {name: Zocdoc, slugs: [zocdoc]}
+  - {name: Oscar Health, slugs: [oscar]}
+  - {name: Ro, slugs: [ro]}
+  - {name: Hims & Hers, slugs: [himshers]}
+  - {name: Headway, slugs: [headway]}
+  - {name: Spring Health, slugs: [springhealth66, springhealth]}
+  - {name: Benchling, slugs: [benchling]}
+  - {name: Everlywell, slugs: [everlywell]}             #
+  # Enterprise / SaaS
+  - {name: Palantir, slugs: [palantir]}
+  - {name: Anduril, slugs: [andurilindustries, anduril]}
+  - {name: HubSpot, slugs: [hubspot]}
+  - {name: Atlassian, slugs: [atlassian]}               #
+  - {name: Zendesk, slugs: [zendesk]}
+  - {name: Box, slugs: [boxinc, box]}
+  - {name: Lattice, slugs: [lattice]}
+  - {name: Checkr, slugs: [checkr]}
+  - {name: Highspot, slugs: [highspot]}
+  - {name: Outreach, slugs: [outreach]}
+  - {name: Gong, slugs: [gongio, gong]}
+  - {name: Attentive, slugs: [attentive]}
+  - {name: Klaviyo, slugs: [klaviyo]}
+  - {name: Braze, slugs: [braze]}
+  - {name: Amplitude, slugs: [amplitude]}
+  - {name: Mixpanel, slugs: [mixpanel]}
+  - {name: Smartsheet, slugs: [smartsheet]}
+  - {name: Procore, slugs: [procoretechnologies, procore]}  #
+  - {name: ServiceTitan, slugs: [servicetitan]}
+  - {name: Calendly, slugs: [calendly]}
+  - {name: Miro, slugs: [realtimeboardglobal, miro]}
+  - {name: Canva, slugs: [canva]}
+  - {name: Webflow, slugs: [webflow]}
+  - {name: Zapier, slugs: [zapier]}
+  - {name: Mattermost, slugs: [mattermost]}
+  - {name: Whoop, slugs: [whoop]}
+  - {name: Motive, slugs: [gomotive, motive]}
+  - {name: Applied Intuition, slugs: [appliedintuition]}
+  - {name: Nuro, slugs: [nuro]}
+  - {name: Zoox, slugs: [zoox]}
+  - {name: Waymo, slugs: [waymo]}
+  - {name: Aurora, slugs: [aurorainnovation, aurora]}
+  - {name: Rivian, slugs: [rivian]}
+  - {name: Lucid Motors, slugs: [lucidmotors]}
+  - {name: SpaceX, slugs: [spacex]}                     #
+  - {name: Tesla, slugs: [tesla]}                       #
+  # Austin-based or big Austin offices
+  - {name: Indeed, slugs: [indeed]}                     #
+  - {name: Bazaarvoice, slugs: [bazaarvoice]}           #
+  - {name: SailPoint, slugs: [sailpoint]}               #
+  - {name: Q2, slugs: [q2ebanking, q2]}                  #
+  - {name: Khoros, slugs: [khoros]}                     #
+  - {name: Tegus, slugs: [tegus]}                       #
+  - {name: Arrive Logistics, slugs: [arrivelogistics]}  #
+  - {name: Homeward, slugs: [homeward]}                 #
+  - {name: Apptronik, slugs: [apptronik]}               #
+  - {name: Iodine Software, slugs: [iodinesoftware]}    #
+  - {name: Workrise, slugs: [workrise]}                 #
+  - {name: ZenBusiness, slugs: [zenbusiness]}           #
+  - {name: Kasisto, slugs: [kasisto]}
+  - {name: Enverus, slugs: [enverus]}                   #
+  - {name: CrowdStrike, slugs: [crowdstrike]}           #
+  - {name: Pattern, slugs: [pattern]}
+  - {name: Hippo, slugs: [hippo]}
+  - {name: Asure, slugs: [asure]}

@@ -1,0 +1,12 @@
+{"jobs": [
+ {"id": "g-1", "title": "Senior Software Engineer, Backend", "location": "San Francisco", "secondaryLocations": [{"location": "Remote (US)"}],
+  "isRemote": true, "workplaceType": "Remote", "employmentType": "FullTime", "publishedAt": "2026-12-07T12:00:00.000+00:00",
+  "jobUrl": "https://jobs.ashbyhq.com/gamma/g-1", "applyUrl": "https://jobs.ashbyhq.com/gamma/g-1/application",
+  "descriptionHtml": "<p>TypeScript, Node.js, GraphQL, AWS</p>", "isListed": true},
+ {"id": "g-2", "title": "Software Engineer", "location": "Remote - Canada", "isRemote": true, "workplaceType": "Remote",
+  "employmentType": "FullTime", "publishedAt": "2026-12-07T12:00:00.000+00:00",
+  "jobUrl": "https://jobs.ashbyhq.com/gamma/g-2", "descriptionHtml": "<p>Rust</p>", "isListed": true},
+ {"id": "g-3", "title": "Senior Software Engineer, Payments", "location": "Austin, TX", "workplaceType": "OnSite",
+  "employmentType": "FullTime", "publishedAt": "2026-12-07T12:00:00.000+00:00",
+  "jobUrl": "https://jobs.ashbyhq.com/gamma/g-3", "descriptionHtml": "<p>Go</p>", "isListed": true}
+]}

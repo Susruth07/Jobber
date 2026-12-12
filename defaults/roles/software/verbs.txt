@@ -1,0 +1,20 @@
+# verb<TAB>level   (led | built | contributed) - TAILORING.md sections 7 and 9
+led	led
+architected	led
+owned	led
+drove	led
+headed	led
+mentored	led
+built	built
+designed	built
+implemented	built
+developed	built
+shipped	built
+migrated	built
+automated	built
+optimized	built
+reduced	built
+contributed	contributed
+collaborated	contributed
+supported	contributed
+partnered	contributed

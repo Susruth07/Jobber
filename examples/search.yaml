@@ -1,0 +1,16 @@
+role_pack: software
+titles:
+  include: [Frontend Engineer, Front End Developer, UI Engineer]
+  exclude: [intern, staff, manager]
+locations:
+  country: us
+  anywhere: false
+  places: [Chicago, CO]
+  remote: false
+job_types: [full-time, contract]
+drop_clearance_jobs: false
+extra_dealbreakers: [unpaid trial]
+limits:
+  max_age_hours: 72
+  per_company_cap_30d: 1
+  jobs_kept: 25

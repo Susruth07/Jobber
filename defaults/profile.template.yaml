@@ -1,0 +1,19 @@
+# Personal details and fixed application answers. Never committed; never written by an AI.
+name: ""
+email: ""
+phone: ""
+location: ""
+linkedin: ""
+github: ""
+answers:
+  authorized_to_work_us: ""
+  require_sponsorship: ""        # Yes or No
+  us_citizen: ""                 # Yes or No
+  willing_to_relocate: ""
+  remote_preference: ""
+  earliest_start: ""
+  salary_expectation: "Open / market rate"
+  eeo_gender: "Decline to self-identify"
+  eeo_race: "Decline to self-identify"
+  eeo_veteran: "I don't wish to answer"
+  eeo_disability: "I don't wish to answer"

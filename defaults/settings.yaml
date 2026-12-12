@@ -1,0 +1,11 @@
+# Shared settings. To override any of them for one person, put the same key in user/settings.yaml.
+fetch:
+  min_seconds_per_host: 1.0      # values below 1.0 are ignored
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Jobber/0.1 (personal job search)"
+llm:
+  backend: claude_cli            # claude_cli | api | session   (PLAN.md section 7)
+  score_model: haiku             # api: claude-haiku-5-5
+  tailor_model: sonnet           # api: claude-sonnet-5-5
+  use_batch_api: true            # api backend only
+schedule:
+  daily_at: "06:30"

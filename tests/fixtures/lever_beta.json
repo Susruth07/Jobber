@@ -1,0 +1,12 @@
+[
+ {"id": "aaa-1", "text": "Software Engineer II", "categories": {"location": "Remote", "commitment": "Full-time", "team": "Eng", "allLocations": ["Remote"]},
+  "hostedUrl": "https://jobs.lever.co/beta/aaa-1", "applyUrl": "https://jobs.lever.co/beta/aaa-1/apply",
+  "createdAt": 1765100000000, "workplaceType": "remote", "description": "<div>Python, PostgreSQL, React</div>",
+  "lists": [{"text": "Requirements", "content": "<li>5+ years</li>"}], "additional": ""},
+ {"id": "aaa-2", "text": "Software Engineer Intern", "categories": {"location": "Austin, TX", "commitment": "Intern"},
+  "hostedUrl": "https://jobs.lever.co/beta/aaa-2", "applyUrl": "https://jobs.lever.co/beta/aaa-2/apply",
+  "createdAt": 1765100000000, "description": "<div>Learn</div>"},
+ {"id": "aaa-3", "text": "Senior Software Engineer", "categories": {"location": "Toronto, ON", "commitment": "Full-time"},
+  "hostedUrl": "https://jobs.lever.co/beta/aaa-3", "applyUrl": "https://jobs.lever.co/beta/aaa-3/apply",
+  "createdAt": 1765100000000, "workplaceType": "hybrid", "description": "<div>Go</div>"}
+]

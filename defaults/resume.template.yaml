@@ -1,0 +1,10 @@
+# Bullet bank - filled in Phase 2a (TAILORING.md section 2)
+meta:
+  career_start: ""        # YYYY-MM
+  can_claim_senior: false
+  page_limit: 1
+skills: []
+roles: []
+projects: []
+education: []
+presets: {backend: {}, fullstack: {}, platform: {}}

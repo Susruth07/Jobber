@@ -1,0 +1,36 @@
+# Starting search for software roles. `jobber init` copies this and fills in your answers.
+role_pack: software
+titles:
+  include:   # plain words; "Full Stack" also matches "Full-Stack" and "Fullstack"
+    - Software Engineer
+    - Software Developer
+    - SWE
+    - Backend Engineer
+    - Full Stack Engineer
+    - Platform Engineer
+    - Member of Technical Staff
+    - Site Reliability
+    - SRE
+    - Software Systems Engineer
+    - Software System Engineer
+    - Machine Learning Engineer
+    - Machine Learning Software Engineer
+    - ML Engineer
+    - ML Software Engineer
+    - AI Engineer
+    - AI Software Engineer
+  exclude: [intern, internship, contract, contractor, part time, staff, principal, manager, director, qa, sdet]
+locations:
+  country: us
+  anywhere: true     # true = anywhere in the country; false = only the places below
+  places: []         # cities or state codes, e.g. [Austin, Seattle, NY]
+  remote: true
+job_types: [full-time]          # full-time, part-time, contract, temporary, intern
+drop_clearance_jobs: true
+extra_dealbreakers: []          # phrases that rule a posting out, in plain words
+limits:
+  max_age_hours: 48
+  per_company_cap_30d: 2
+  jobs_kept: 80
+  jobs_per_day: 50
+  min_fit: 65

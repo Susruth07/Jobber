@@ -1,0 +1,13 @@
+.env
+data/profile.yaml
+/user/
+state/
+output/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.writetest
+examples/state/
+examples/output/
+.scratch/

@@ -1,0 +1,7 @@
+# Made-up person, used by the tests and as a sample. Copy the folder to try it:  jobber --user examples filter
+name: "Alex Example"
+email: "alex@example.com"
+answers:
+  authorized_to_work_us: "Yes"
+  require_sponsorship: "No"
+  us_citizen: "Yes"
