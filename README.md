@@ -1,6 +1,6 @@
 # Jobber
 
-A personal job-search tool that runs on your own Windows PC. It reads public company job boards, filters the postings against your search and gives you a short list to apply to. It never submits an application for you.
+A personal job-search tool that runs on your own computer (Windows or macOS). It reads public company job boards, filters the postings against your search and gives you a short list to apply to. It never submits an application for you.
 
 ## What works today
 - Collects postings from company job boards on Greenhouse, Lever and Ashby, without duplicates.
@@ -10,9 +10,14 @@ A personal job-search tool that runs on your own Windows PC. It reads public com
 Not built yet: email job alerts, scoring, resume tailoring, scheduling, assisted apply and application tracking.
 
 ## Setup
-You need Git and [uv](https://docs.astral.sh/uv/) (`winget install Git.Git astral-sh.uv`). In PowerShell:
+You need Git and [uv](https://docs.astral.sh/uv/). Install them once:
 
-```powershell
+- **Windows** (PowerShell): `winget install Git.Git astral-sh.uv`
+- **macOS** (Terminal, with [Homebrew](https://brew.sh)): `brew install git uv`
+
+Then, in a new terminal window, on either system:
+
+```sh
 git clone https://github.com/Susruth07/Jobber.git
 cd Jobber
 uv sync
@@ -21,7 +26,9 @@ uv run jobber doctor    # says what is missing
 uv run jobber daily     # collect, filter and report
 ```
 
-Then open `user\output\<date>\index.html`.
+Then open `user/output/<date>/index.html` (on a Mac: `open user/output/<date>/index.html`).
+
+Paths below are written Windows-style; on a Mac use `/` in place of `\`. A Mac needs no `.env` file for the current features.
 
 ## Your settings
 Everything about you is in the `user\` folder. Git ignores it, so it is never published.
