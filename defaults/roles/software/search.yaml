@@ -32,5 +32,5 @@ limits:
   max_age_hours: 48
   per_company_cap_30d: 2
   jobs_kept: 80
-  jobs_per_day: 50
-  min_fit: 65
+  jobs_per_day: 50      # not used yet (needs scoring)
+  min_fit: 65           # not used yet (needs scoring)

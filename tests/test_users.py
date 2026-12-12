@@ -4,7 +4,7 @@ import shutil
 from types import SimpleNamespace
 
 from conftest import REPO
-from jobber import companies, db, discover, filter as flt, http, onboarding, search
+from jobber import collect, companies, db, discover, filter as flt, http, onboarding, search
 from jobber.models import Job
 from jobber.config import config, read_yaml
 
@@ -78,7 +78,7 @@ def test_retry_after_given_as_a_date(tmp_path, monkeypatch):
 def test_companies_page_reads_every_entry_style(tmp_path, monkeypatch):
     monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
     (tmp_path / "seed_companies.yaml").write_text(
-        "companies:\n  # Tools\n  - {name: Acme, slugs: [acme]}\n  - {name: Beta}\n  - Gamma Labs  # note\n", encoding="utf-8")
+        "companies:\n  # Tools\n  - {name: Acme, slugs: [acme]}\n  - name: Beta\n    slugs:\n      - betahq\n  - Gamma Labs  # note\n", encoding="utf-8")
     assert companies.seed_with_sections() == [("Acme", "Tools"), ("Beta", "Tools"), ("Gamma Labs", "Tools")]
 
 
@@ -99,3 +99,28 @@ def test_init_looks_up_watchlist_and_doctor_accepts_unquoted_no(tmp_path, monkey
     capsys.readouterr()
     onboarding.doctor()
     assert "has no value" not in capsys.readouterr().out
+
+
+def test_full_posting_text_is_stored(tmp_path):
+    con = db.connect(tmp_path / "jobs.db")
+    body = "<p>" + "word " * 1500 + "</p><p>Equal opportunity employer. We are unable to sponsor visas.</p>"
+    db.upsert(con, Job("lever", "x", "Acme", "1", "Software Engineer", "Austin, TX", "u", "u", description_html=body), db.utcnow())
+    assert "unable to sponsor" in con.execute("select description_text from jobs").fetchone()[0]
+
+
+def test_loosely_typed_settings(tmp_path, monkeypatch):
+    (tmp_path / "search.yaml").write_text("titles: {include: Software Engineer}\njob_types: contract\n", encoding="utf-8")
+    (tmp_path / "profile.yaml").write_text("answers: {require_sponsorship: Not sure}\n", encoding="utf-8")
+    monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
+    r = search.rules()
+    assert r["sponsorship"] and search.title_ok("Software Engineer", r)
+    assert not any(re.search(p, "contract") for p in r["bad_types"])
+
+
+def test_one_bad_board_does_not_stop_collection(tmp_path, monkeypatch):
+    (tmp_path / "companies.yaml").write_text("greenhouse: [bad]\nlever: [good]\n", encoding="utf-8")
+    monkeypatch.setenv("JOBBER_USER_DIR", str(tmp_path))
+    odd = {"jobs": [{"id": 1, "location": "not an object"}]}
+    client = SimpleNamespace(requests_made=0, get_json=lambda url, **kw: (200, odd if "greenhouse" in url else [{"id": "1", "text": "Dev"}]))
+    out = collect.run(db.connect(), client, verbose=False)
+    assert out["greenhouse"]["board_errors"] == 1 and out["lever"]["new"] == 1

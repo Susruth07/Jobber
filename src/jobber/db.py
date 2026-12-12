@@ -6,7 +6,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 
 from jobber.config import state_dir
-from jobber.jd_clean import clean_jd, html_to_text
+from jobber.jd_clean import html_to_text
 from jobber.models import Job
 
 SCHEMA = """
@@ -48,7 +48,7 @@ def upsert(con: sqlite3.Connection, job: Job, now: str) -> str:
     """Insert a job if new. Returns 'new', 'seen', 'dup_url' or 'dup_key'."""
     row = con.execute("SELECT id FROM jobs WHERE source=? AND board=? AND ext_id=?",
                       (job.source, job.board, job.ext_id)).fetchone()
-    text = clean_jd(html_to_text(job.description_html))
+    text = html_to_text(job.description_html)   # full text: the filter must see every line
     if row:
         con.execute("UPDATE jobs SET last_seen_at=?, closed_at=NULL, title=?, location=?, description_text=?, "
                     "posted_at=COALESCE(posted_at, ?) WHERE id=?",

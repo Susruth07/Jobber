@@ -34,7 +34,11 @@ def run(con=None, client=None, verbose=True) -> dict:
 
     def fetch_one(item):
         src, slug, company = item
-        return item, SOURCES[src].fetch(client, slug, company)
+        try:
+            return item, SOURCES[src].fetch(client, slug, company)
+        except Exception as exc:          # unexpected data from one board: count it as failed, keep the rest
+            print(f"  {src}:{slug} failed: {type(exc).__name__}")
+            return item, None
 
     # one worker per ATS host, so each host still sees <= 1 request/second
     by_src: dict[str, list] = {}

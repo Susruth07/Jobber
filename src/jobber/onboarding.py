@@ -21,9 +21,9 @@ def _ask_yes(ask, question: str, default: bool) -> bool:
 def _ask_required_yes(ask, question: str) -> str:
     """Legal questions have no default: keep asking until the answer is yes or no."""
     while True:
-        a = ask(f"{question} (y/n): ").strip().lower()
-        if a[:1] in ("y", "n"):
-            return "Yes" if a[0] == "y" else "No"
+        a = search.yes(ask(f"{question} (y/n): "), None)
+        if a is not None:
+            return "Yes" if a else "No"
 
 
 def _ask_list(ask, question: str, default: list[str]) -> list[str]:
@@ -90,9 +90,9 @@ def doctor() -> int:
     else:
         answers = profile.get("answers") or {}
         empty = [k for k in ("name", "email") if not profile.get(k)]
-        empty += [k for k in ("require_sponsorship", "us_citizen") if answers.get(k) in (None, "")]      # an unquoted No is False
+        empty += [k for k in ("require_sponsorship", "us_citizen") if search.yes(answers.get(k), None) is None]
         if empty:
-            notes.append("profile.yaml has no value for: " + ", ".join(empty))
+            notes.append("profile.yaml has no clear answer for: " + ", ".join(empty))
     if not (folder / "search.yaml").exists():
         problems.append("search.yaml is missing: run `jobber init`")
     else:

@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 from jobber import collect, db, filter as flt, report, search
 from jobber.discover import harvest_urls, slug_candidates
-from jobber.jd_clean import clean_jd, html_to_text
+from jobber.jd_clean import html_to_text
 
 
 
@@ -52,7 +52,6 @@ def test_filter_funnel(tmp_root, fake_client):
 def test_html_cleaning():
     t = html_to_text("&lt;p&gt;Go &amp;amp; Kafka&lt;/p&gt;&lt;p&gt;We are an equal opportunity employer.&lt;/p&gt;")
     assert "Go & Kafka" in t
-    assert "equal opportunity" not in clean_jd(t)
 
 
 def test_location_rules(tmp_root):
@@ -60,10 +59,15 @@ def test_location_rules(tmp_root):
     ok = lambda loc, wp="": flt.location_ok(loc, wp, r)
     assert ok("Austin, TX") and ok("Remote") and ok("Remote - US") and ok("San Francisco, CA; London, UK")
     assert not ok("London, UK") and not ok("Remote - Canada") and not ok("Bengaluru, India") and not ok("Toronto, ON")
+    for loc in ("Albuquerque, New Mexico", "Dublin, OH", "Vancouver, WA", "Ontario, CA"):
+        assert ok(loc), loc
+    for loc in ("Gurugram, IN", "Noida, IN", "Hamburg, DE", "Vancouver, BC", "Mexico City"):
+        assert not ok(loc), loc
 
 
 def test_slug_helpers():
     assert slug_candidates("Cockroach Labs")[0] == "cockroach"
+    assert "applied" not in slug_candidates("Applied Materials", extended=True)
     assert slug_candidates("Anysphere (Cursor)", ["anysphere"])[0] == "anysphere"
     found = harvest_urls("see https://boards.greenhouse.io/stripe/jobs/1 and https://jobs.lever.co/plaid/abc "
                          "and https://jobs.ashbyhq.com/ramp/xyz")
@@ -89,10 +93,12 @@ def test_sponsorship_phrases(tmp_root):
               "must be a U.S. citizen", "U.S. Persons as defined by ITAR",
               "We do not provide visa sponsorship", "unable to offer visa sponsorship",
               "We cannot provide immigration sponsorship", "This role does not offer work visa sponsorship",
-              "Secret clearance is required", "Active clearance required"]:
+              "Secret clearance is required", "Active clearance required",
+              "We don't sponsor visas", "This role doesn’t offer visa sponsorship"]:
         assert bad(t), t
     for t in ["We offer visa sponsorship", "We will sponsor H-1B for qualified candidates", "Sponsorship available",
-              "We do offer visa sponsorship", "Background check clearance is required"]:
+              "We do offer visa sponsorship", "Background check clearance is required",
+              "controlled under U.S. export laws without sponsorship for an export license"]:
         assert not bad(t), t
 
 

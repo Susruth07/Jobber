@@ -2,9 +2,10 @@
 name: the US
 include:
   - '(?i)united states'
+  - '(?i)\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)\b'
   - '\bUSA?\b'
   - ',\s*(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b'
   - '(?i)\b(san francisco|new york|seattle|austin|boston|chicago|los angeles|denver|atlanta|dallas|houston|bay area|nyc|sf)\b'
 elsewhere:   # a location segment matching these is dropped even if it says "remote"
-  - '(?i)\b(canada|toronto|vancouver|montreal|ontario|mexico|brazil|latam|emea|europe|uk|united kingdom|england|london|ireland|dublin|germany|berlin|munich|france|paris|netherlands|amsterdam|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|romania|ukraine|sweden|stockholm|switzerland|zurich|israel|tel aviv|india|bangalore|bengaluru|hyderabad|pune|chennai|singapore|japan|tokyo|korea|seoul|china|taiwan|australia|sydney|melbourne|new zealand|apac|philippines|argentina|colombia|costa rica|chile|south africa|uae|dubai)\b'
+  - '(?i)\b(canada|toronto|vancouver(?!,\s*(WA|Washington)\b)|montreal|ontario(?!,\s*(CA|California)\b)|(?<!new )mexico|brazil|latam|emea|europe|uk|united kingdom|england|london(?!,\s*(KY|OH)\b)|ireland|dublin(?!,\s*(CA|OH|GA|California|Ohio)\b)|germany|berlin|munich|france|paris(?!,\s*(TX|TN|KY|Texas)\b)|netherlands|amsterdam|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|romania|ukraine|sweden|stockholm|switzerland|zurich|israel|tel aviv|india|bangalore|bengaluru|hyderabad|pune|chennai|singapore|japan|tokyo|korea|seoul|china|taiwan|australia|sydney|melbourne|new zealand|apac|philippines|argentina|colombia|costa rica|chile|south africa|uae|dubai|gurugram|gurgaon|noida|mumbai|delhi|kolkata|hamburg|cologne|frankfurt|tbilisi)\b'
   - ',\s*ON\b'

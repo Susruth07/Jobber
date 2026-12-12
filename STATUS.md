@@ -12,7 +12,7 @@
 - Filter funnel (user/search.yaml): fresh (48h) > title > full-time > location > no-dealbreaker phrases > company cap > top N. Latest run: 25,602 > 595 > 55 > 55 > 38 > 22 > 22 > 22.
 - Report: output/<date>/index.html with plain-English funnel bars, source cards, roles grouped across cities, watchlist stars. output/companies.html lists every seed company found / not found.
 - Watchlist: user/watchlist.yaml (empty until the user supplies companies): always collected, exempt from the per-company cap and the top-N cut, highlighted.
-- 21 tests pass (uv run pytest -q).
+- 24 tests pass (uv run pytest -q).
 
 ## Decisions made
 - One person per user folder. Software roles first; keyword and verb lists are per role pack so others can be added.
@@ -21,6 +21,7 @@
 - Only a US location list exists so far (defaults/locations/us.yaml).
 
 ## Known issues
+- Postings are stored in full (the filter must see every line). Trim the text when scoring is built, before it goes to the AI.
 - Volume is low mainly because of the 48-hour freshness window (595 of 25,600 postings qualify).
 - 40 seed companies have no Greenhouse/Lever/Ashby board (Netflix, Tesla, Atlassian, CrowdStrike use own sites or Workday; others unknown).
 - HubSpot board found (51 jobs) may be partial. Asure board has a junk TEST posting.

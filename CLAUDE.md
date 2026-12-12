@@ -31,7 +31,8 @@ Machine setup: Python/uv/Chromium live in C:\Users\<you>\.jobber-tools (the Clau
 config.py, http.py (polite client + cache), models.py (Job, dedup key), db.py (SQLite schema/upsert),
 sources/{greenhouse,lever,ashby}.py (one module per job-board service: parse, fetch, probe),
 collect.py, filter.py (funnel, watchlist, keyword pre-score), report.py + ui.py (HTML), companies.py,
-discover.py (company name to board), watchlist.py, search.py, onboarding.py (init, doctor), cli.py. Stubs for later phases: llm, score, tailor, validate, keywords, render, prefill/.
+discover.py (company name to board), watchlist.py, search.py, onboarding.py (init, doctor), cli.py.
+Modules, templates and packages for later phases are not in the repo yet: add each when its phase is built (PLAN.md has the layout).
 Files: defaults/ is shared and committed (settings, dealbreaker wording, locations, role keyword lists, starter companies).
 user/ is one person's and gitignored (profile, search, resume, watchlist, companies, state, output).
 Never hardcode anything that differs between people; read it from the user folder.

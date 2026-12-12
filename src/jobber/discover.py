@@ -22,11 +22,10 @@ def slug_candidates(name: str, hints: list[str] | None = None, extended: bool = 
     out += [joined, "-".join(w.lower() for w in words), joined + "hq", joined + "inc", joined + "labs",
             "".join(re.findall(r"[A-Za-z0-9]+", name)).lower()]
     if extended:
-        first = words[0].lower() if words else ""
         for suf in ("ai", "io", "app", "co", "inc", "careers", "jobs", "technologies", "software", "systems", "group"):
             out.append(joined + suf)
             out.append(joined + "-" + suf)
-        out += [first, first + "hq", "get" + joined, "try" + joined, "join" + joined, joined + "1", joined + "2"]
+        out += ["get" + joined, "try" + joined, "join" + joined, joined + "1", joined + "2"]
     seen, res = set(), []
     for s in out:
         if s and s not in seen:

@@ -1,11 +1,11 @@
 """output/companies.html: every seed company, found or not, and which job board it uses."""
 from __future__ import annotations
 
-import re
 from datetime import datetime
 
 from jobber import db, watchlist
 from jobber.config import load_yaml, output_dir, shared_file
+from jobber.discover import load_seed
 from jobber.models import norm
 from jobber.ui import e, page, src_pill
 
@@ -15,18 +15,16 @@ OWN_SITE = {"netflix", "tesla", "atlassian", "hubspot", "crowdstrike"}
 
 
 def seed_with_sections() -> list[tuple[str, str]]:
-    """(name, section) in file order."""
-    path = shared_file("seed_companies.yaml")
+    """(name, section) in file order. Sections are the indented "# Heading" comments."""
+    names = [n for n, _ in load_seed()]
     out, section = [], "Other"
-    for ln in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s+#\s+(?!\s*\[)(.+)", ln)
-        if m and "{name:" not in ln:
-            section = m.group(1).strip()
-        # "- {name: X, ...}", "- {name: X}" or just "- X"
-        m = re.search(r"\{name:\s*([^,}]+?)\s*[,}]|^\s*-\s+([^{#\s][^#]*)", ln)
-        if m:
-            out.append(((m.group(1) or m.group(2)).strip().strip("\"'"), section))
-    return out
+    for ln in shared_file("seed_companies.yaml").read_text(encoding="utf-8").splitlines():
+        text = ln.strip()
+        if ln[:1].isspace() and text.startswith("# "):
+            section = text[2:].strip()
+        elif len(out) < len(names) and not text.startswith("#") and names[len(out)] in ln:
+            out.append((names[len(out)], section))
+    return out + [(n, "Other") for n in names[len(out):]]
 
 
 def run(con=None) -> str:

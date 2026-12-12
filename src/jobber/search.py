@@ -21,13 +21,21 @@ def place_re(place: str) -> str:
     return rf",\s*{p}\b" if re.fullmatch(r"[A-Z]{2}", p) else phrase_re(p)
 
 
-def yes(value, default: bool) -> bool:
+def yes(value, default):
+    """Only a clear yes or no counts; anything else ("not sure", "N/A", blank) gives the default."""
     s = str(value if value is not None else "").strip().lower()
-    if s.startswith("y") or s == "true":
+    if s in ("y", "yes", "true"):
         return True
-    if s.startswith("n") or s == "false":
+    if s in ("n", "no", "false"):
         return False
     return default
+
+
+def as_list(value) -> list:
+    """`include: Software Engineer` means a list of one, not a list of letters."""
+    if value is None:
+        return []
+    return [value] if isinstance(value, str) else list(value)
 
 
 def rules() -> dict:
@@ -46,7 +54,7 @@ def rules() -> dict:
     if not country:
         raise SystemExit(f"No location list for country '{loc.get('country')}' ({country_file}).")
     anywhere, remote = bool(loc.get("anywhere", True)), bool(loc.get("remote", True))
-    include = list(country["include"]) if anywhere else [place_re(p) for p in loc.get("places") or []]
+    include = list(country["include"]) if anywhere else [place_re(p) for p in as_list(loc.get("places"))]
     if remote:
         include.append(r"(?i)remote")
 
@@ -58,17 +66,17 @@ def rules() -> dict:
         phrases += groups["not_us_citizen"]
     if clearance:
         phrases += groups["clearance"]
-    for p in search.get("extra_dealbreakers") or []:
+    for p in as_list(search.get("extra_dealbreakers")):
         phrases.append("(?i)" + r"\s+".join(re.escape(w) for w in str(p).split()))
 
-    wanted = set(search.get("job_types") or ["full-time"])
+    wanted = set(as_list(search.get("job_types")) or ["full-time"])
     titles = search.get("titles") or {}
     return {
-        "titles_include": [(str(t), phrase_re(t)) for t in titles.get("include") or []],
-        "titles_exclude": [(str(t), phrase_re(t)) for t in titles.get("exclude") or []],
+        "titles_include": [(str(t), phrase_re(t)) for t in as_list(titles.get("include"))],
+        "titles_exclude": [(str(t), phrase_re(t)) for t in as_list(titles.get("exclude"))],
         "locations_include": include,
         "locations_exclude": list(country.get("elsewhere") or []),
-        "remote": remote, "anywhere": anywhere, "places": list(loc.get("places") or []),
+        "remote": remote, "anywhere": anywhere, "places": as_list(loc.get("places")),
         "country_name": country.get("name", ""),
         "bad_types": [p for name, p in TYPE_PATTERNS.items() if name not in wanted],
         "exclude_phrases": phrases,
