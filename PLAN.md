@@ -250,6 +250,11 @@ API cost at Nov 2026 list prices: Haiku 5.5 for everything is about $0.10–0.20
 - [ ] **Phase 4 — Assisted apply (2–3 evenings):** Greenhouse first, then Lever, then Ashby.
   - **Check:** review-and-submit takes under 90 seconds per job.
 - [ ] **Phase 5 — Tracking:** Gmail scan for replies and rejections → statuses. Weekly stats: applied, responses, response rate by source, fit band and preset.
+- [ ] **Later, when a second person uses Jobber — AI optional:** discovery needs no AI already.
+  - `jobber interview`: fixed questions (roles, achievements, numbers, skills) that write `user/resume.yaml`. No PDF import or rewriting.
+    - For each number: ask if they remember it; if not, show an example range to accept, correct or skip. Save only what they approve, marked `estimated`.
+  - No-AI resumes: pick the person's own bullets by matching the job's keywords; nothing is reworded.
+  - AI stays opt-in (their own access or a local model). A hosted website would supply and pay for it.
 - [ ] **Ongoing check (after ~300 applications):** response rate under 1% → stop scaling, improve the bank and targeting.
 
 ## 11. Daily routine (me)

@@ -1,9 +1,11 @@
-# STATUS (updated 2026-12-12)
+# STATUS (updated 2026-12-13)
 Only what is true now; replace old lines. History is in `git log`.
 
 ## Now
 - Done: Phase 0 (setup) and Phase 1 (discovery), per-user settings, review and audit fixes. Tests run on Windows and macOS in GitHub Actions.
-- Next: Phase 2a (bullet bank, TAILORING.md section 2). Waiting for the user to name their resume file; start when they say so.
+- Phase 2a in progress: user/resume.yaml drafted from the resume PDF, skills confirmed.
+  All three roles interviewed; variants and presets written (awaiting the user's review).
+  Still open: the user may have more current-team work to add to their bank.
 - Order after that: 2b scoring + tailoring, 3 daily automation, 4 assisted apply, then 1b Gmail alerts and 5 tracking.
 
 ## Open

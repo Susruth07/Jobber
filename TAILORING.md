@@ -89,7 +89,7 @@ Prompt to use in the Claude app:
 > Interview me to build the `roles` section of user/resume.yaml following TAILORING.md §2. My current resume is attached. Go one role at a time.
 > 1. List my responsibilities in that role (everything I touched regularly).
 > 2. For each achievement ask: the problem; what I did and what I owned; the technologies; the scale; the result.
-> 3. **When I don't know a number, help me estimate it from what I know about the system**, e.g. traffic from rps × seconds/day, latency from dashboards I remember, cost from instance counts × price, time saved from deploy frequency × minutes saved. Show the arithmetic, keep it conservative, and store it as `estimated: true` with the `basis`.
+> 3. **Ask first whether I remember the number. If I don't, suggest a conservative estimate (a short table of before → after or typical values), and save it only after I approve or correct it.** Base it on what I know about the system, e.g. traffic from rps × seconds/day, latency from dashboards I remember, cost from instance counts × price, time saved from deploy frequency × minutes saved. Show the arithmetic, keep it conservative, and store it as `estimated: true` with the `basis`.
 > 4. Set `scope` honestly: led / led_component (with scope_note naming the part I owned) / built / contributed.
 > 5. Write tech, impact and lead variants.
 > After each role, show me the YAML for approval. Finish by proposing presets.
