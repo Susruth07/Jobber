@@ -24,3 +24,13 @@ def html_to_text(s: str | None) -> str:
         out.append(ln)
         blank = False
     return "\n".join(out).strip()
+
+
+_BOILERPLATE = re.compile(r"(?i)equal (employment )?opportunity|\bEEO\b|affirmative action|reasonable accommodation|veteran status"
+                          r"|401\(k\)|paid time off|health insurance|dental|pay range|salary range|base salary")
+
+
+def trim(text: str, max_words: int = 1200) -> str:
+    """What goes to the AI: the posting without equal-opportunity, pay and benefits lines, at most max_words words."""
+    lines = [ln for ln in (text or "").splitlines() if not (len(ln.split()) >= 8 and _BOILERPLATE.search(ln))]
+    return " ".join(" ".join(lines).split()[:max_words]) if max_words else "\n".join(lines)

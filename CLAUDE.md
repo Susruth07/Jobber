@@ -24,6 +24,7 @@ At each checkpoint (phase step done, before a commit), update STATUS.md in the s
     uv run jobber discover --retry-missing
     uv run jobber daily                 # collect + filter + report + companies page
     uv run jobber collect | filter | report | companies | stats
+    uv run jobber score [--limit N]       # AI reads filtered jobs: fit + requirements (output/<date>/scored.json)
     uv run jobber render --preset backend   # resume PDF from a preset in resume.yaml
     uv run jobber watchlist add "Company"   # priority company
 Outputs: user\output\<date>\index.html (jobs), user\output\companies.html (found / not found), user\output\<date>\filtered.json.
@@ -34,7 +35,7 @@ Machine setup: Python/uv/Chromium live in C:\Users\<you>\.jobber-tools (the Clau
 config.py, http.py (polite client + cache), models.py (Job, dedup key), db.py (SQLite schema/upsert),
 sources/{greenhouse,lever,ashby}.py (one module per job-board service: parse, fetch, probe),
 collect.py, filter.py (funnel, watchlist, keyword pre-score), report.py + ui.py (HTML), companies.py,
-discover.py (company name to board), render.py (resume HTML + PDF + checks), validate.py (rules a selection must pass), watchlist.py, search.py, onboarding.py (init, doctor), cli.py.
+discover.py (company name to board), render.py (resume HTML + PDF + checks), validate.py (rules a selection must pass), llm.py (Claude program call, JSON, usage log), score.py (fit + requirements), watchlist.py, search.py, onboarding.py (init, doctor), cli.py.
 Modules, templates and packages for later phases are not in the repo yet: add each when its phase is built (PLAN.md has the layout).
 Files: defaults/ is shared and committed (settings, dealbreaker wording, locations, role keyword lists, starter companies).
 user/ is one person's and gitignored (profile, search, resume, watchlist, companies, state, output).

@@ -2,7 +2,7 @@
 fetch:
   min_seconds_per_host: 1.0      # values below 1.0 are ignored
   user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Jobber/0.1 (personal job search)"
-llm:                             # not used yet (scoring and tailoring are not built)
+llm:                             # used by `jobber score` (tailoring is not built yet)
   backend: claude_cli            # claude_cli | api | session   (PLAN.md section 7)
   score_model: haiku             # api: claude-haiku-5-5
   tailor_model: sonnet           # api: claude-sonnet-5-5

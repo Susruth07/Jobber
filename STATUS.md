@@ -6,7 +6,7 @@ Only what is true now; replace old lines. History is in `git log`.
 - Phase 2a in progress: user/resume.yaml drafted from the resume PDF, skills confirmed.
   All three roles interviewed; variants and presets written (awaiting the user's review).
   Still open: the user may have more current-team work to add to their bank.
-- Phase 2b in progress: steps 1-2 done (`jobber render` makes a PDF from a preset; `validate.py` checks selections, tests cover TAILORING.md section 14 except auto-trim). Next: score, tailor, keyword queue, report. The verb list in verbs.txt is short; grow it when tailoring starts.
+- Phase 2b in progress: render, validator and score are done and tried on real jobs (21 scored for about $0.02 of list-price use, 10 kept). Next: tailor (selection from the bank per job), keyword queue, report. The verb list in verbs.txt is short; grow it when tailoring starts.
 - Order after that: 2b scoring + tailoring, 3 daily automation, 4 assisted apply, then 1b Gmail alerts and 5 tracking.
 
 ## Open
