@@ -21,4 +21,5 @@ Only what is true now; replace old lines. History is in `git log`.
 
 ## Decisions
 - One person per user folder; software roles first. Stay on Python; a later website is React + TypeScript on a Python backend.
+- Resumes: single column, two pages from ~5 years of experience (TAILORING.md section 8). The bank may need more bullets to fill page 2.
 - Eligibility filters follow profile.yaml; an unclear answer counts as needing sponsorship / not a citizen.

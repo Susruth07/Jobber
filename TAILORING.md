@@ -16,7 +16,7 @@ Read together with PLAN.md. Covers the bullet bank, requirement extraction, tail
 meta:
   career_start: 2016-06          # "N years" is computed from this
   can_claim_senior: true
-  page_limit: 1                  # 2 allowed if years >= 8 and the content justifies it
+  page_limit: 2                  # 1 for under ~4 years; 2 from ~5 years if the second page has real content
 
 skills:                          # one entry per skill
   - {name: Python,     level: core,     used_at: [acme, beta]}
@@ -127,7 +127,7 @@ Rules:
 ## 4. Tailoring rules (what the LLM decides)
 1. **Map** each requirement to its strongest support in the bank (achievements, responsibilities, skills): `direct`, `adjacent`, or `none`.
 2. **Select** to cover the most weighted requirements, must-haves first.
-   - Bullet budget for 1 page: latest role 4–6, previous 3–4, older 1–2, 12–16 total.
+   - Bullet budget: 1 page = latest role 4–6, previous 3–4, older 1–2 (12–16 total). 2 pages = latest 5–6, previous 4–5, older 3–4, about 14–18 total, filling 1.5 pages.
    - Start from `presets[role_family]`.
 3. **Order:**
    - Roles stay newest first. Never reorder or omit roles.
@@ -249,12 +249,13 @@ Reject → retry once, passing the error list back to the LLM → otherwise fall
   - **warning** if a bullet has neither a number nor a scope noun (services, teams, users, engineers, requests…)
   - **warning** if more than half the bullets on the page share the same pattern (e.g. all "Reduced X by Y% by Z")
 - **After rendering:**
-  - page count ≤ `page_limit` (pypdf). If over, drop the lowest-coverage bullet from the oldest role and re-render, without calling the LLM.
+  - page count ≤ `page_limit` and, when `page_limit` is 2, the last page is at least a third full (pypdf). If over, drop the lowest-coverage bullet from the oldest role and re-render, without calling the LLM.
   - text extracted from the PDF contains name, email and section headings in order.
 
 ## 8. Layout spec (templates/resume.html.j2 + resume.css)
 - **Page:** US Letter, margins 0.5–0.7in, **single column**. No tables, text boxes, images, icons, multi-column layouts, or header/footer elements.
-- **Font:** one family (Calibri/Arial/Helvetica). Body 10–11pt, name 18–20pt, section headings 11–12pt bold uppercase with a thin rule.
+- **Length:** `meta.page_limit` pages (2 from ~5 years of experience). Page 1 holds the summary, skills and the newest role, with the strongest bullets first. Page 2 is at least a third full; never pad to reach it.
+- **Font:** one family (Calibri/Arial/Helvetica). Body 10.5–11pt (never below 10), name 18–20pt, section headings 11–12pt bold uppercase with a thin rule.
 - **Section order:** Header → Summary → Skills → Experience → Projects (optional) → Education → Certifications (optional).
 - **Header:** name, then one line: `City, ST | phone | email | linkedin.com/in/x | github.com/x`. Links are real hyperlinks.
 - **Role line:**
