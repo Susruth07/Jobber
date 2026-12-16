@@ -5,7 +5,7 @@ import argparse
 import os
 import sys
 
-LATER = {"tailor": "2b", "apply": "4", "mark": "4", "retailor": "2b", "keywords": "2b"}
+LATER = {"apply": "4", "mark": "4", "retailor": "2b", "keywords": "2b"}
 
 
 def main(argv=None) -> int:
@@ -37,6 +37,10 @@ def main(argv=None) -> int:
     sc = sub.add_parser("score", help="AI reads the filtered jobs: fit and requirements (needs the Claude program)")
     sc.add_argument("--limit", type=int, help="only the first N jobs (for a trial)")
     sc.add_argument("--date")
+    tl = sub.add_parser("tailor", help="AI picks bullets from your bank for each scored job and makes the PDFs")
+    tl.add_argument("--limit", type=int, help="best N jobs of the day (default: 15, set in settings.yaml)")
+    tl.add_argument("--date")
+    tl.add_argument("--force", action="store_true", help="redo jobs that already have a selection")
     for name in LATER:
         sub.add_parser(name, help=f"Phase {LATER[name]}")
     args = p.parse_args(argv)
@@ -56,6 +60,13 @@ def main(argv=None) -> int:
             score.run(args.date, args.limit)
         except llm.LLMError as e:
             print(f"score: {e}")
+            return 1
+    elif args.command == "tailor":
+        from jobber import llm, tailor
+        try:
+            tailor.run(args.date, args.limit, args.force)
+        except llm.LLMError as e:
+            print(f"tailor: {e}")
             return 1
     elif args.command == "render":
         from jobber import render

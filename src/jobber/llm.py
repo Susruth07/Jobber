@@ -68,6 +68,17 @@ def complete_json(prompt: str, model: str, timeout: int = 300, run=subprocess.ru
     raise LLMError(f"no valid JSON after a retry: {last[:200]}")
 
 
+def day_cost(day=None) -> float:
+    """List-price cost of the AI calls made on a day (local time), from the log."""
+    path = state_dir() / "llm_log.csv"
+    if not path.exists():
+        return 0.0
+    day = day or datetime.now().date()
+    with path.open(encoding="utf-8", newline="") as f:
+        return sum(float(r["cost_usd"]) for r in csv.DictReader(f)
+                   if datetime.fromisoformat(r["time"]).astimezone().date() == day)
+
+
 def _log(model: str, env: dict, seconds: float) -> None:
     usage = env.get("usage") or {}
     path = state_dir() / "llm_log.csv"

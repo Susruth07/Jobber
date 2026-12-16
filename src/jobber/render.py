@@ -133,6 +133,31 @@ def check_pdf(path: Path, profile: dict, page_limit: int) -> list[str]:
     return problems
 
 
+TARGET = (7, 4, 3)          # bullets per role, newest first, on a one-page resume
+
+
+def trim_one(sel: dict) -> bool:
+    """Drop the last bullet of the role furthest over its target (older role on a tie). False if nothing is left to drop."""
+    over = [(len(r["bullets"]) - TARGET[min(i, len(TARGET) - 1)], i) for i, r in enumerate(sel["roles"]) if len(r["bullets"]) > 2]
+    if not over:
+        return False
+    sel["roles"][max(over)[1]]["bullets"].pop()
+    return True
+
+
+def make_pdf(bank: dict, profile: dict, sel: dict, out: Path, page_limit: int | None = None) -> list[str]:
+    """Check the selection, write the PDF, return the layout problems found (empty = fine).
+    With page_limit, bullets are dropped (from sel itself, without the AI) until the resume fits."""
+    errors = validate(bank, sel)
+    if errors:
+        raise ValueError("the selection breaks the rules:\n  " + "\n  ".join(errors))
+    from pypdf import PdfReader
+    render_pdf(build_html(bank, profile, sel), out)
+    while page_limit and len(PdfReader(out).pages) > page_limit and trim_one(sel):
+        render_pdf(build_html(bank, profile, sel), out)
+    return check_pdf(out, profile, page_limit or int((bank.get("meta") or {}).get("page_limit", 1)))
+
+
 def run(preset: str, date_: str | None = None) -> Path:
     bank, profile = load_yaml("resume.yaml", {}) or {}, load_yaml("profile.yaml", {}) or {}
     if not bank.get("roles"):
@@ -140,12 +165,10 @@ def run(preset: str, date_: str | None = None) -> Path:
     sel = preset_selection(bank, preset)
     name = re.sub(r"[^A-Za-z0-9]+", "_", profile.get("name", "Resume")).strip("_")
     out = output_dir() / (date_ or date.today().isoformat()) / "resumes" / "base" / f"{name}_Resume_{preset}.pdf"
-    errors = validate(bank, sel)
-    if errors:
-        raise SystemExit("resume not rendered, the selection breaks the rules:\n  " + "\n  ".join(errors))
-    render_pdf(build_html(bank, profile, sel), out)
-    limit = int((bank.get("meta") or {}).get("page_limit", 1))
-    problems = check_pdf(out, profile, limit)
+    try:
+        problems = make_pdf(bank, profile, sel, out)
+    except ValueError as e:
+        raise SystemExit(f"resume not rendered, {e}")
     print(f"render: {out}")
     print("  checks: " + ("ok" if not problems else "; ".join(problems)))
     return out

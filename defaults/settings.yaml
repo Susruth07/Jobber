@@ -5,6 +5,7 @@ fetch:
 llm:                             # used by `jobber score` (tailoring is not built yet)
   backend: claude_cli            # claude_cli | api | session   (PLAN.md section 7)
   score_model: haiku             # api: claude-haiku-5-5
+  daily_resumes: 15               # `tailor` stops here unless you pass --limit
   tailor_model: sonnet           # api: claude-sonnet-5-5
   use_batch_api: true            # api backend only
 schedule:                        # not used yet

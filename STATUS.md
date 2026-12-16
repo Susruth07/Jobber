@@ -6,7 +6,7 @@ Only what is true now; replace old lines. History is in `git log`.
 - Phase 2a in progress: user/resume.yaml drafted from the resume PDF, skills confirmed.
   All three roles interviewed; variants and presets written (awaiting the user's review).
   Still open: the user may have more current-team work to add to their bank.
-- Phase 2b in progress: render, validator and score are done and tried on real jobs (21 scored for about $0.02 of list-price use, 10 kept). Next: tailor (selection from the bank per job), keyword queue, report. The verb list in verbs.txt is short; grow it when tailoring starts.
+- Phase 2b in progress: render, validator, score and tailor work on real jobs (tailored = one page, 15 a day by default, cost messages at 15 and after 20; about $0.12 of list-price use each). Next: keyword queue, report.
 - Order after that: 2b scoring + tailoring, 3 daily automation, 4 assisted apply, then 1b Gmail alerts and 5 tracking.
 
 ## Open
@@ -22,5 +22,5 @@ Only what is true now; replace old lines. History is in `git log`.
 
 ## Decisions
 - One person per user folder; software roles first. Stay on Python; a later website is React + TypeScript on a Python backend.
-- Resumes: single column, two pages from ~5 years of experience (TAILORING.md section 8). The bank may need more bullets to fill page 2.
+- Resumes: single column. Tailored per job: one page. Base preset PDFs: up to two pages (TAILORING.md section 8).
 - Eligibility filters follow profile.yaml; an unclear answer counts as needing sponsorship / not a citizen.

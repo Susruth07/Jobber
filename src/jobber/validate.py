@@ -81,16 +81,24 @@ def validate(bank: dict, sel: dict, terms: list[str] | None = None, verbs: dict 
             if not any(abs(n - p) <= 0.1 * p for p in pool if p):
                 errs.append(f"{where}: number {n:g} is not in the bank's metrics")
 
-    def tech_ok(text: str, allowed: set[str] | None, where: str):
-        """allowed = canonical skill names usable here; None = any skill in the bank (summary)."""
-        for t, rx in term_res.items():
+    def own_words(*rs: dict) -> str:
+        """Everything you already approved for these roles: duties, facts and bullet wording."""
+        return "\n".join(t for r in rs for t in [*r.get("responsibilities", []),
+                         *(x for a in r["achievements"] for x in [a.get("facts", ""), *a.get("variants", {}).values()])])
+
+    def tech_ok(text: str, allowed: set[str] | None, where: str, approved: str):
+        """allowed = canonical skill names usable here; None = any skill in the bank (summary).
+        A word your own bank already uses for this role is always fine."""
+        for t, rx in sorted(term_res.items(), key=lambda x: -len(x[0])):     # "Spring Boot" before "Spring"
             if not rx.search(text):
                 continue
             s = skills.get(t.lower())
-            if s is None:
-                errs.append(f"{where}: technology '{t}' is not confirmed in the bank")
-            elif allowed is not None and s["name"] not in allowed:
-                errs.append(f"{where}: '{t}' is not allowed here (not used in this role)")
+            if not rx.search(approved):
+                if s is None:
+                    errs.append(f"{where}: technology '{t}' is not confirmed in the bank")
+                elif allowed is not None and s["name"] not in allowed:
+                    errs.append(f"{where}: '{t}' is not allowed here (not used in this role)")
+            text = rx.sub(" ", text)
 
     def style_ok(text: str, where: str, own_words: bool, bullet: bool = True):
         if bullet and len(text) > MAX_CHARS:
@@ -122,7 +130,7 @@ def validate(bank: dict, sel: dict, terms: list[str] | None = None, verbs: dict 
                     continue
                 text = b.get("text", "")
                 numbers_ok(text, role.get("role_metrics", []), where)
-                tech_ok(text, {s["name"] for s in skills.values() if role["id"] in s.get("used_at", [])}, where)
+                tech_ok(text, {s["name"] for s in skills.values() if role["id"] in s.get("used_at", [])}, where, own_words(role))
                 style_ok(text, where, True)
             else:
                 ref = b.get("ref", "")
@@ -136,7 +144,7 @@ def validate(bank: dict, sel: dict, terms: list[str] | None = None, verbs: dict 
                 if b.get("rewrite"):
                     numbers_ok(text, a.get("metrics", []) + role.get("role_metrics", []), where + " " + ref)
                     allowed = set(a.get("skills", [])) | {s["name"] for s in skills.values() if role["id"] in s.get("used_at", [])}
-                    tech_ok(text, allowed, where + " " + ref)
+                    tech_ok(text, allowed, where + " " + ref, own_words(role))
                     level = RANK.get(verbs.get(_first_word(text), ""), 0)
                     cap = SCOPE_CAP.get(a.get("scope"), 2)
                     if level > cap:
@@ -168,6 +176,6 @@ def validate(bank: dict, sel: dict, terms: list[str] | None = None, verbs: dict 
     every = [m for r in bank["roles"] for m in r.get("role_metrics", [])] + \
             [m for _, a in ach.values() for m in a.get("metrics", [])]
     numbers_ok(summary, every, "summary")
-    tech_ok(summary, None, "summary")
+    tech_ok(summary, None, "summary", own_words(*bank["roles"]))
     style_ok(summary, "summary", True, bullet=False)
     return errs

@@ -5,7 +5,7 @@ import pytest
 from jobber.validate import validate
 
 VERBS = {"led": "led", "owned": "led", "built": "built", "designed": "built", "helped": "contributed"}
-TERMS = ["Python", "Go", "Kafka", "Terraform", "Rust"]
+TERMS = ["Python", "Go", "Kafka", "Terraform", "Rust", "Spring", "on-call"]
 
 BANK = {
     "meta": {"career_start": "2016-06", "years_experience": 8, "can_claim_senior": False},
@@ -78,6 +78,14 @@ BAD = {
 
 def test_good_selection_passes_unchanged():
     assert validate(BANK, GOOD, TERMS, VERBS) == []
+
+
+def test_words_your_own_bank_uses_and_longer_skill_names_are_not_flagged():
+    bank = copy.deepcopy(BANK)
+    bank["skills"].append({"name": "Spring Boot", "level": "core", "used_at": ["acme"]})
+    bank["roles"][0]["responsibilities"].append("on-call rotation")
+    sel = edit(lambda s: bullet(s, 1).update(rewrite="Developed on-call tooling in Python and Spring Boot."))
+    assert validate(bank, sel, TERMS, VERBS) == []
 
 
 @pytest.mark.parametrize("name", BAD)

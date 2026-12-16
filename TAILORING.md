@@ -130,6 +130,7 @@ Rules:
 2. **Select** to cover the most weighted requirements, must-haves first.
    - Bullet budget: 1 page = latest role 4–6, previous 3–4, older 1–2 (12–16 total). 2 pages = latest 5–6, previous 4–5, older 3–4, about 14–18 total, filling 1.5 pages.
    - Start from `presets[role_family]`.
+   - If achievements carry `team: current|previous`, the newest role lists current-team work first and at most 2 previous-team bullets.
 3. **Order:**
    - Roles stay newest first. Never reorder or omit roles.
    - Within a role, most relevant first.
@@ -255,7 +256,7 @@ Reject → retry once, passing the error list back to the LLM → otherwise fall
 
 ## 8. Layout spec (templates/resume.html.j2 + resume.css)
 - **Page:** US Letter, margins 0.5–0.7in, **single column**. No tables, text boxes, images, icons, multi-column layouts, or header/footer elements.
-- **Length:** `meta.page_limit` pages (2 from ~5 years of experience). Page 1 holds the summary, skills and the newest role, with the strongest bullets first. Page 2 is at least a third full; never pad to reach it.
+- **Length:** tailored resumes are **one page** (about 14 bullets: 7, 4, 3), each chosen for the job; overflow is trimmed without the LLM. The base preset PDFs (manual applications) use `meta.page_limit`, with page 2 at least a third full. Never pad.
 - **Font:** one family (Calibri/Arial/Helvetica). Body 10.5–11pt (never below 10), name 18–20pt, section headings 11–12pt bold uppercase with a thin rule.
 - **Section order:** Header → Summary → Skills → Experience → Projects (optional) → Education → Certifications (optional).
 - **Header:** name, then one line: `City, ST | phone | email | linkedin.com/in/x | github.com/x`. Links are real hyperlinks.
