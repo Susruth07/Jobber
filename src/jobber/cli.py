@@ -5,7 +5,7 @@ import argparse
 import os
 import sys
 
-LATER = {"apply": "4", "mark": "4", "retailor": "2b", "keywords": "2b"}
+LATER = {"apply": "4", "mark": "4", "retailor": "2b"}
 
 
 def main(argv=None) -> int:
@@ -41,6 +41,9 @@ def main(argv=None) -> int:
     tl.add_argument("--limit", type=int, help="best N jobs of the day (default: 15, set in settings.yaml)")
     tl.add_argument("--date")
     tl.add_argument("--force", action="store_true", help="redo jobs that already have a selection")
+    kw = sub.add_parser("keywords", help="skills jobs ask for that you have not confirmed: list | apply")
+    kw.add_argument("action", nargs="?", default="list", choices=["list", "apply"])
+    kw.add_argument("--date")
     for name in LATER:
         sub.add_parser(name, help=f"Phase {LATER[name]}")
     args = p.parse_args(argv)
@@ -68,6 +71,9 @@ def main(argv=None) -> int:
         except llm.LLMError as e:
             print(f"tailor: {e}")
             return 1
+    elif args.command == "keywords":
+        from jobber import keywords
+        keywords.apply(args.date) if args.action == "apply" else keywords.show()
     elif args.command == "render":
         from jobber import render
         render.run(args.preset)

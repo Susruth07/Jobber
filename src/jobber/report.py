@@ -5,8 +5,9 @@ import json
 import math
 from collections import OrderedDict
 from datetime import datetime, timezone
+from pathlib import Path
 
-from jobber import db
+from jobber import db, keywords
 from jobber.config import output_dir
 from jobber.models import norm
 from jobber.ui import SRC_COLORS, SRC_NAMES, e, page, src_pill
@@ -90,7 +91,35 @@ def sources_html(collect: dict) -> str:
     return f"<div class='src'>{''.join(cards)}</div>"
 
 
-def job_html(g: dict, rank: int, now: datetime) -> str:
+def ai_results(day: Path) -> dict[int, dict]:
+    """By job id: fit from `score`, resume PDF and review flag from `tailor`. Empty if those were not run."""
+    out: dict[int, dict] = {}
+    if (day / "scored.json").exists():
+        for j in json.loads((day / "scored.json").read_text(encoding="utf-8"))["jobs"]:
+            out[j["id"]] = {"fit": j["score"]["fit"]}
+    for jid, info in out.items():
+        pdf = next((day / "resumes" / str(jid)).glob("*.pdf"), None)
+        sel = day / "selections" / f"{jid}.json"
+        if pdf and sel.exists():
+            info["pdf"] = pdf.relative_to(day).as_posix()
+            info["review"] = bool(json.loads(sel.read_text(encoding="utf-8")).get("needs_review"))
+    return out
+
+
+def queue_html(queue: list[dict]) -> str:
+    if not queue:
+        return ""
+    chips = "".join(f"<span class='chip kw'>{e(q['keyword'])} &times;{q.get('seen_today', 0)}</span>" for q in queue[:20])
+    return ("<section><h2>Keywords to confirm</h2><p class='sub'>Jobs asked for these and they are not in your bank. "
+            "Answer them in <b>state/keyword_queue.yaml</b>, then run <b>uv run jobber keywords apply</b>. "
+            f"Nothing unanswered goes on a resume.</p><div class='meta'>{chips}</div></section>")
+
+
+def job_html(g: dict, rank: int, now: datetime, ai: dict) -> str:
+    done = next((ai[v["id"]] for v in g["variants"] if v.get("id") in ai), {})
+    fit = f"<span class='chip remote'>Fit {done['fit']}</span>" if "fit" in done else ""
+    review = "<span class='chip'>Resume needs review</span>" if done.get("review") else ""
+    resume = f"<a class='btn alt' href='{e(done['pdf'])}' target='_blank'>Resume PDF</a>" if done.get("pdf") else ""
     locs = "".join(
         f"<span class='chip {'remote' if 'remote' in l.lower() else 'loc'}'>{e(l)}</span>" for l in g["locations"][:8])
     more = f"<span class='chip'>+{len(g['locations']) - 8} more</span>" if len(g["locations"]) > 8 else ""
@@ -106,9 +135,9 @@ def job_html(g: dict, rank: int, now: datetime) -> str:
         f"<div class='job{' prio' if g['priority'] else ''}' data-s='{e(search)}'><div class='rank'>{rank}</div><div>"
         f"<a class='jt' href='{e(g['url'])}' target='_blank'>{e(g['title'])}</a>"
         f"<div class='jco'>{e(g['company'])} {star}</div>"
-        f"<div class='meta'>{src_pill(g['source'])}<span>Posted {ago(g.get('posted_at'), now)}</span>{multi}</div>"
+        f"<div class='meta'>{src_pill(g['source'])}{fit}{review}<span>Posted {ago(g.get('posted_at'), now)}</span>{multi}</div>"
         f"<div class='meta'>{locs}{more}</div><div class='meta'>{kws}</div></div>"
-        f"<div><a class='btn' href='{e(g['apply_url'])}' target='_blank'>Apply</a>{alt}</div></div>")
+        f"<div><a class='btn' href='{e(g['apply_url'])}' target='_blank'>Apply</a>{resume}{alt}</div></div>")
 
 
 def run(con=None, date: str | None = None) -> str:
@@ -123,7 +152,9 @@ def run(con=None, date: str | None = None) -> str:
     collect = json.loads(last["stats"])["stats"] if last else {}
     now = datetime.now(timezone.utc)
     groups = group_jobs(data["jobs"])
-    groups.sort(key=lambda g: (not g["priority"], g["rank"]))
+    ai = ai_results(day)
+    best = lambda g: max((ai.get(v.get("id"), {}).get("fit", -1) for v in g["variants"]), default=-1)
+    groups.sort(key=lambda g: (not g["priority"], -best(g), g["rank"]))
     funnel = data.get("funnel") or []
     n_checked = data["counts"].get("open_unprocessed", 0)
     n_companies = sum(c.get("boards", 0) for c in collect.values())
@@ -155,13 +186,13 @@ def run(con=None, date: str | None = None) -> str:
         "<div class='toolbar'><input type='text' id='q' placeholder='Search company, title, city or skill...'>"
         "<label><input type='checkbox' id='prio'> Watchlist only</label>"
         f"<span class='legend'>Showing <b id='cnt'>{len(groups)}</b> roles</span></div>"
-        f"{''.join(job_html(g, i, now) for i, g in enumerate(groups, 1))}</section>")
+        f"{''.join(job_html(g, i, now, ai) for i, g in enumerate(groups, 1))}</section>")
     doc = page(
         f"Jobber {date}",
         f"<header class='hero'><h1>Jobber: {date}</h1>"
         f"<p>New jobs from the last {data.get('max_age_hours', 48)} hours that match your search"
         f"{' and don&#39;t rule out visa sponsorship' if data.get('sponsorship') else ''}.</p></header>"
-        f"{cards}{help_box}{jobs}{fun}{sources}"
+        f"{cards}{help_box}{queue_html(keywords.load_queue())}{jobs}{fun}{sources}"
         f"<p class='legend'>See also <a href='../companies.html'>all companies we search</a>.</p>", JS)
     out = day / "index.html"
     out.write_text(doc, encoding="utf-8")

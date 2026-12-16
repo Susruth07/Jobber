@@ -10,7 +10,7 @@ import json
 import re
 from datetime import date
 
-from jobber import llm, render
+from jobber import keywords, llm, render, report
 from jobber.config import config, load_yaml, output_dir
 from jobber.validate import _years, validate
 
@@ -36,7 +36,8 @@ STEPS
 5. Skills: 3-5 groups, at most 30 skills in all, only those that matter for this job, job matches first. A skill whose level is "familiar"
    goes only in a group named "Familiar".
 6. Summary: at most 50 words, 2-3 sentences: <descriptor> with <years> years in <most relevant area>. <1-2 strongest proofs>.
-7. For each job keyword that is NOT in the bank's skills, add a "proposed" entry. Do NOT use it in summary, skills or bullets.
+7. For each technology, tool or method the job names that is NOT in the bank's skills (not general words like "logs"
+   or "metrics"), add a "proposed" entry. Do NOT use it in summary, skills or bullets.
 
 HARD RULES
 - Achievements have a "team". Lead the newest role with "current" team work, listed first. Use at most 2 bullets whose team
@@ -150,4 +151,6 @@ def run(date_: str | None = None, limit: int | None = None, force: bool = False,
         if cost_line(n, budget):
             print(cost_line(n, budget))
     print(f"tailor: {len(done)} made, AI cost today about ${llm.day_cost():.2f} (list price, scoring included)")
+    print(f"keywords to confirm: {keywords.update(day)} (uv run jobber keywords)")
+    report.run(date=day.name)
     return done

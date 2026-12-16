@@ -6,7 +6,7 @@ Only what is true now; replace old lines. History is in `git log`.
 - Phase 2a in progress: user/resume.yaml drafted from the resume PDF, skills confirmed.
   All three roles interviewed; variants and presets written (awaiting the user's review).
   Still open: the user may have more current-team work to add to their bank.
-- Phase 2b in progress: render, validator, score and tailor work on real jobs (tailored = one page, 15 a day by default, cost messages at 15 and after 20; about $0.12 of list-price use each). Next: keyword queue, report.
+- Phase 2b built: render, validator, score, tailor (one page, 15 a day, cost messages at 15 and after 20; about $0.12 list price each), keyword queue, report with fit and PDF links. Still to check before calling it done: the user would send 8 of 10 resumes unedited. Not built: weekly keyword gap report, interview prep notes, custom application answers.
 - Order after that: 2b scoring + tailoring, 3 daily automation, 4 assisted apply, then 1b Gmail alerts and 5 tracking.
 
 ## Open
