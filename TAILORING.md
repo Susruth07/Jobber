@@ -14,7 +14,8 @@ Read together with PLAN.md. Covers the bullet bank, requirement extraction, tail
 ## 2. The bullet bank — user/resume.yaml
 ```yaml
 meta:
-  career_start: 2016-06          # "N years" is computed from this
+  career_start: 2016-06          # "N years" is computed from this unless years_experience is set
+  years_experience: 8            # optional: years actually worked, if there was a gap
   can_claim_senior: true
   page_limit: 2                  # 1 for under ~4 years; 2 from ~5 years if the second page has real content
 

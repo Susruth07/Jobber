@@ -5,7 +5,7 @@ import argparse
 import os
 import sys
 
-LATER = {"score": "2b", "tailor": "2b", "render": "2b", "apply": "4", "mark": "4", "retailor": "2b", "keywords": "2b"}
+LATER = {"score": "2b", "tailor": "2b", "apply": "4", "mark": "4", "retailor": "2b", "keywords": "2b"}
 
 
 def main(argv=None) -> int:
@@ -32,6 +32,8 @@ def main(argv=None) -> int:
     w.add_argument("action", choices=["list", "add"])
     w.add_argument("names", nargs="*")
     s = sub.add_parser("stats", help="counts in the database")
+    rd = sub.add_parser("render", help="make a resume PDF from a preset in resume.yaml")
+    rd.add_argument("--preset", default="backend", help="backend | fullstack | platform")
     for name in LATER:
         sub.add_parser(name, help=f"Phase {LATER[name]}")
     args = p.parse_args(argv)
@@ -45,7 +47,10 @@ def main(argv=None) -> int:
         print(f"jobber {args.command}: not implemented yet (Phase {LATER[args.command]})")
         return 0
     from jobber import collect, db, discover, filter as flt, report
-    if args.command == "collect":
+    if args.command == "render":
+        from jobber import render
+        render.run(args.preset)
+    elif args.command == "collect":
         collect.run()
     elif args.command == "filter":
         flt.run()
